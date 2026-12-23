@@ -1,0 +1,274 @@
+{
+  "vct": "urn:example:eu:european-student-card:1",
+  "name": "European Student Card",
+  "description": "Student identity and university affiliation.",
+  "display": [
+    {
+      "locale": "en-US",
+      "name": "European Student Card",
+      "description": "Student identity and university affiliation.",
+      "rendering": {
+        "simple": {
+          "logo": {
+            "uri": "https://registry.wwwallet.org/static/esc-mark.svg",
+            "uri#integrity": "sha256-Dzw9mUqeClGdCimge5evdLxr7EZVCqs04UnP3eyEShw=",
+            "alt_text": "ESC"
+          },
+          "background_color": "#073995",
+          "text_color": "#FFFFFF"
+        },
+        "svg_templates": [
+          {
+            "uri": "https://registry.wwwallet.org/static/esc-standalone.svg",
+            "uri#integrity": "sha256-s7nyLezSfvGI9qAIYkTr+qGEV4SBMZTr6FT01jzwJy4=",
+            "properties": {
+              "orientation": "landscape",
+              "color_scheme": "light",
+              "contrast": "normal"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "claims": [
+    {
+      "path": [
+        "vct"
+      ],
+      "mandatory": true,
+      "sd": "never"
+    },
+    {
+      "path": [
+        "iss"
+      ],
+      "mandatory": true,
+      "sd": "never"
+    },
+    {
+      "path": [
+        "iat"
+      ],
+      "mandatory": true,
+      "sd": "never"
+    },
+    {
+      "path": [
+        "nbf"
+      ],
+      "mandatory": true,
+      "sd": "never"
+    },
+    {
+      "path": [
+        "cnf"
+      ],
+      "mandatory": true,
+      "sd": "never"
+    },
+    {
+      "path": [
+        "sub"
+      ],
+      "mandatory": true,
+      "sd": "never"
+    },
+    {
+      "path": [
+        "exp"
+      ],
+      "mandatory": true,
+      "sd": "never"
+    },
+    {
+      "path": [
+        "schacHomeOrganization"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "Home institution",
+          "description": "Home institution"
+        }
+      ],
+      "mandatory": true,
+      "sd": "always",
+      "svg_id": "schacHomeOrganization"
+    },
+    {
+      "path": [
+        "eduPersonPrimaryAffiliation"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "Primary affiliation",
+          "description": "Primary affiliation"
+        }
+      ],
+      "mandatory": true,
+      "sd": "always",
+      "svg_id": "eduPersonPrimaryAffiliation"
+    },
+    {
+      "path": [
+        "affiliationStartDate"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "Affiliation start date",
+          "description": "Affiliation start date"
+        }
+      ],
+      "mandatory": false,
+      "sd": "always"
+    },
+    {
+      "path": [
+        "affiliationEndDate"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "Affiliation end date",
+          "description": "Affiliation end date"
+        }
+      ],
+      "mandatory": true,
+      "sd": "always",
+      "svg_id": "affiliationEndDate"
+    },
+    {
+      "path": [
+        "firstName"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "Given name",
+          "description": "Given name"
+        }
+      ],
+      "mandatory": true,
+      "sd": "always",
+      "svg_id": "firstName"
+    },
+    {
+      "path": [
+        "familyName"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "Family name",
+          "description": "Family name"
+        }
+      ],
+      "mandatory": true,
+      "sd": "always",
+      "svg_id": "familyName"
+    },
+    {
+      "path": [
+        "identifier"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "Registration number",
+          "description": "Registration number"
+        }
+      ],
+      "mandatory": true,
+      "sd": "always",
+      "svg_id": "identifier"
+    },
+    {
+      "path": [
+        "schacPersonalUniqueCode"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "European Student Identifier",
+          "description": "European Student Identifier"
+        }
+      ],
+      "mandatory": true,
+      "sd": "always"
+    },
+    {
+      "path": [
+        "jpeg_photo"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "Portrait",
+          "description": "Portrait"
+        }
+      ],
+      "mandatory": true,
+      "sd": "always",
+      "svg_id": "jpeg_photo"
+    },
+    {
+      "path": [
+        "academicLevel"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "Study level",
+          "description": "Study level"
+        }
+      ],
+      "mandatory": false,
+      "sd": "always"
+    },
+    {
+      "path": [
+        "dateOfBirth"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "Date of birth",
+          "description": "Date of birth"
+        }
+      ],
+      "mandatory": false,
+      "sd": "always"
+    },
+    {
+      "path": [
+        "firstName#el-Latn"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "Given name (Latin script)",
+          "description": "Given name (Latin script)"
+        }
+      ],
+      "mandatory": false,
+      "sd": "always"
+    },
+    {
+      "path": [
+        "familyName#el-Latn"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "Family name (Latin script)",
+          "description": "Family name (Latin script)"
+        }
+      ],
+      "mandatory": false,
+      "sd": "always"
+    }
+  ]
+}

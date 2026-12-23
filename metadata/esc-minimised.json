@@ -1,0 +1,122 @@
+{
+  "vct": "urn:example:eu:european-student-card-minimised:1",
+  "name": "European Student Card – Affiliation only",
+  "description": "Student affiliation without identity details. Present with a PID when identification is required.",
+  "display": [
+    {
+      "locale": "en-US",
+      "name": "European Student Card – Affiliation only",
+      "description": "Student affiliation without identity details. Present with a PID when identification is required.",
+      "rendering": {
+        "simple": {
+          "logo": {
+            "uri": "https://registry.wwwallet.org/static/esc-mark.svg",
+            "uri#integrity": "sha256-Dzw9mUqeClGdCimge5evdLxr7EZVCqs04UnP3eyEShw=",
+            "alt_text": "ESC"
+          },
+          "background_color": "#073995",
+          "text_color": "#FFFFFF"
+        },
+        "svg_templates": [
+          {
+            "uri": "https://registry.wwwallet.org/static/esc-minimised.svg",
+            "uri#integrity": "sha256-4kMFw4HRcQiX57cdYb6uQfYC29z3jJVaej1X5RJuUl4=",
+            "properties": {
+              "orientation": "landscape",
+              "color_scheme": "light",
+              "contrast": "normal"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "claims": [
+    {
+      "path": [
+        "vct"
+      ],
+      "mandatory": true,
+      "sd": "never"
+    },
+    {
+      "path": [
+        "iss"
+      ],
+      "mandatory": true,
+      "sd": "never"
+    },
+    {
+      "path": [
+        "iat"
+      ],
+      "mandatory": true,
+      "sd": "never"
+    },
+    {
+      "path": [
+        "nbf"
+      ],
+      "mandatory": true,
+      "sd": "never"
+    },
+    {
+      "path": [
+        "cnf"
+      ],
+      "mandatory": true,
+      "sd": "never"
+    },
+    {
+      "path": [
+        "sub"
+      ],
+      "mandatory": true,
+      "sd": "never"
+    },
+    {
+      "path": [
+        "exp"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "Affiliation end date",
+          "description": "Affiliation end date"
+        }
+      ],
+      "mandatory": true,
+      "sd": "never",
+      "svg_id": "affiliation_end_date"
+    },
+    {
+      "path": [
+        "schac_home_organisation"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "Home institution",
+          "description": "Home institution"
+        }
+      ],
+      "mandatory": true,
+      "sd": "always"
+    },
+    {
+      "path": [
+        "institution_name"
+      ],
+      "display": [
+        {
+          "locale": "en-US",
+          "label": "Institution",
+          "description": "Institution"
+        }
+      ],
+      "mandatory": true,
+      "sd": "always",
+      "svg_id": "institution_name"
+    }
+  ]
+}

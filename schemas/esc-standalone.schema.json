@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://issuer.example.org/schemas/esc-standalone/1.json",
+  "title": "Standalone ESC",
+  "description": "Logical claims before SD-JWT encoding. Do not validate partial presentations against this schema. Examples are synthetic, with disposable keys and a placeholder image where applicable. Enforce issuer authorisation, times and holder proof separately.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "vct": {
+      "const": "urn:example:eu:european-student-card:1",
+      "description": "Verifiable Credential Type identifying the standalone European Student Card credential."
+    },
+    "iss": {
+      "type": "string",
+      "description": "Authorised issuer, which may act for the institution.",
+      "pattern": "^https://[^/?#\\s]+",
+      "format": "uri"
+    },
+    "iat": {
+      "type": "integer",
+      "description": "Actual issuance time, epoch seconds."
+    },
+    "exp": {
+      "type": "integer",
+      "description": "Expiry, epoch seconds."
+    },
+    "cnf": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "jwk": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kty": {
+              "const": "EC"
+            },
+            "crv": {
+              "const": "P-256"
+            },
+            "x": {
+              "type": "string",
+              "description": "Base64url coordinate of the public key",
+              "pattern": "^[A-Za-z0-9_-]{43}$"
+            },
+            "y": {
+              "type": "string",
+              "description": "Base64url coordinate of the public key",
+              "pattern": "^[A-Za-z0-9_-]{43}$"
+            }
+          },
+          "required": [
+            "kty",
+            "crv",
+            "x",
+            "y"
+          ]
+        }
+      },
+      "required": [
+        "jwk"
+      ]
+    },
+    "schacHomeOrganization": {
+      "type": "string",
+      "description": "Confirmed home institution DNS domain.",
+      "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+      "maxLength": 253
+    },
+    "eduPersonPrimaryAffiliation": {
+      "const": "student",
+      "description": "Issue only for confirmed current students."
+    },
+    "firstName": {
+      "type": "string",
+      "description": "Official given name in source script.",
+      "pattern": "\\S",
+      "$comment": "University source data.firstName.el"
+    },
+    "familyName": {
+      "type": "string",
+      "description": "Official family name in source script.",
+      "pattern": "\\S",
+      "$comment": "University source data.lastName.el"
+    },
+    "identifier": {
+      "type": "string",
+      "description": "Registration number scoped to the institution. Preserve leading zeros.",
+      "pattern": "\\S",
+      "$comment": "University source data.academicDetails.registrationId"
+    },
+    "schacPersonalUniqueCode": {
+      "type": "string",
+      "description": "Assigned full ESI. Verify scope against the authoritative record.",
+      "pattern": "^urn:schac:personalUniqueCode:int:esi:[^:\\s]+:[^\\s]+$",
+      "$comment": "University source data.academicDetails.esi"
+    },
+    "jpeg_photo": {
+      "type": "string",
+      "description": "Signed JPEG data URI. Decode and validate image outside schema.",
+      "pattern": "^data:image/jpeg;base64,/9j/[A-Za-z0-9+/]+={0,2}$",
+      "$comment": "University source data.photo"
+    },
+    "academicLevel": {
+      "enum": [
+        "Bachelor",
+        "Master",
+        "PhD",
+        "Other"
+      ],
+      "$comment": "University source data.academicDetails.enrollmentType mapped from undergraduate, postgraduate and doctoral to Bachelor, Master and PhD respectively."
+    },
+    "dateOfBirth": {
+      "type": "string",
+      "description": "Only for justified holder matching or age checks.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "format": "date",
+      "$comment": "University source data.birthDate"
+    },
+    "firstName#el-Latn": {
+      "type": "string",
+      "description": "University-approved Latin transliteration of the Greek name.",
+      "pattern": "\\S",
+      "$comment": "University source data.firstName.en"
+    },
+    "familyName#el-Latn": {
+      "type": "string",
+      "description": "University-approved Latin transliteration of the Greek name.",
+      "pattern": "\\S",
+      "$comment": "University source data.lastName.en"
+    },
+    "affiliationStartDate": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "First day of the current university-confirmed student affiliation period, inclusive, in the institution’s local calendar.",
+      "examples": [
+        "2025-09-01"
+      ]
+    },
+    "affiliationEndDate": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Last day of the current university-confirmed student affiliation period, inclusive, in the institution’s local calendar.",
+      "examples": [
+        "2027-08-31"
+      ]
+    }
+  },
+  "required": [
+    "vct",
+    "iss",
+    "iat",
+    "exp",
+    "cnf",
+    "schacHomeOrganization",
+    "eduPersonPrimaryAffiliation",
+    "firstName",
+    "familyName",
+    "identifier",
+    "schacPersonalUniqueCode",
+    "jpeg_photo",
+    "affiliationEndDate"
+  ],
+  "examples": [
+    {
+      "vct": "urn:example:eu:european-student-card:1",
+      "iss": "https://issuer.example.org",
+      "iat": 1782345600,
+      "exp": 1798236000,
+      "schacHomeOrganization": "uoa.gr",
+      "eduPersonPrimaryAffiliation": "student",
+      "cnf": {
+        "jwk": {
+          "kty": "EC",
+          "crv": "P-256",
+          "x": "QsMFoQBMpQzUsk-blKg270Ji2O6eA_78gw8oMOq33b4",
+          "y": "z8fnjhtGjWAQk0EHNYLvH0ouBOa_gh0TlVlXfwf3EU8"
+        }
+      },
+      "firstName": "ΓΕΩΡΓΙΟΣ",
+      "familyName": "ΠΑΠΑΔΟΠΟΥΛΟΣ",
+      "identifier": "7142040006",
+      "schacPersonalUniqueCode": "urn:schac:personalUniqueCode:int:esi:uoa.gr:6OZB4MRGC58WMVINVHDD0K",
+      "jpeg_photo": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAAQABADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwAooooA/9k=",
+      "academicLevel": "Master",
+      "firstName#el-Latn": "GEORGIOS",
+      "familyName#el-Latn": "PAPADOPOULOS",
+      "affiliationStartDate": "2025-09-01",
+      "affiliationEndDate": "2027-08-31"
+    }
+  ],
+  "$comment": "AMKA, SSN country, patronymic and Router QR are excluded. Verify same-subject evidence outside JSON Schema when combining with a PID. At issuance check active enrolment, start <= end when supplied, iat < exp and exp no later than the start of the day following affiliationEndDate in the institution’s time zone. Enforce any earlier card expiry for the standalone ESC. Allow selective disclosure of each date."
+}

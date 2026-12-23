@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://issuer.example.org/schemas/esc-minimised/1.json",
+  "title": "Student affiliation for presentation with identity | Local draft 1",
+  "description": "Logical claims before SD-JWT encoding. Do not validate partial presentations against this schema. Enforce issuer authorisation, times and holder proof separately. Require external same-subject evidence for identified use.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "vct": {
+      "const": "urn:example:eu:european-student-card-minimised:1",
+      "description": "Verifiable Credential Type identifying the student affiliation credential without personal identity attributes."
+    },
+    "iss": {
+      "type": "string",
+      "description": "Authorised issuer, which may act for the institution.",
+      "pattern": "^https://[^/?#\\s]+",
+      "format": "uri"
+    },
+    "iat": {
+      "type": "integer",
+      "description": "Actual issuance time, epoch seconds."
+    },
+    "exp": {
+      "type": "integer",
+      "description": "Expiry, epoch seconds."
+    },
+    "cnf": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "jwk": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kty": {
+              "const": "EC"
+            },
+            "crv": {
+              "const": "P-256"
+            },
+            "x": {
+              "type": "string",
+              "description": "Base64url coordinate of the public key",
+              "pattern": "^[A-Za-z0-9_-]{43}$"
+            },
+            "y": {
+              "type": "string",
+              "description": "Base64url coordinate of the public key",
+              "pattern": "^[A-Za-z0-9_-]{43}$"
+            }
+          },
+          "required": [
+            "kty",
+            "crv",
+            "x",
+            "y"
+          ]
+        }
+      },
+      "required": [
+        "jwk"
+      ]
+    },
+    "schac_home_organisation": {
+      "type": "string",
+      "description": "Confirmed home institution DNS domain.",
+      "pattern": "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+      "maxLength": 253
+    },
+    "institution_name": {
+      "type": "string",
+      "description": "Human-readable name of the home institution.",
+      "pattern": "\\S"
+    }
+  },
+  "required": [
+    "vct",
+    "iss",
+    "iat",
+    "exp",
+    "cnf",
+    "schac_home_organisation",
+    "institution_name"
+  ],
+  "examples": [
+    {
+      "vct": "urn:example:eu:european-student-card-minimised:1",
+      "iss": "https://issuer.example.org",
+      "iat": 1782345600,
+      "exp": 1798236000,
+      "schac_home_organisation": "uoa.gr",
+      "institution_name": "University of Athens",
+      "cnf": {
+        "jwk": {
+          "kty": "EC",
+          "crv": "P-256",
+          "x": "jEZG7SwqGNuqG03a95gqVWOA2X7Ts8aXzMO1X2qftkI",
+          "y": "oP-2JPttAyD4HexVEVjDRUTDZQvZppU1mtVXbKe65DM"
+        }
+      }
+    }
+  ],
+  "$comment": "SSN, SSN country, patronymic and Router QR are excluded. Verify same-subject evidence outside JSON Schema when combining with a PID. At issuance check active enrolment, iat < exp and exp no later than the start of the day following the institution-confirmed affiliation period."
+}
